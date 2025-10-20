@@ -7,14 +7,14 @@ Originally built for the Python language, Sphinx can automatically generate docu
 ## Installation Process:
 
 Run the following commands in the folder you want to create a documentation project.
-1.Install Sphinx
-pip install sphinx
-2.Run sphinx-quickstart.
-sphinx-quickstart
-3. Generate API docs:
-sphinx-apidoc -o demo/docs/
-4. Build HTML site: 
-make html 
+1. Install Sphinx
+>  pip install sphinx
+1. Run sphinx-quickstart.
+>  sphinx-quickstart
+1. Generate API docs:
+> sphinx-apidoc -o demo/docs/
+1. Build HTML site: 
+ > make html 
 
 ## source code documentation example:
 ### source code:
