@@ -1,1 +1,2 @@
-Welcome to the CourseHub wiki!
+
+  # Welcome to CourseHub Wiki
