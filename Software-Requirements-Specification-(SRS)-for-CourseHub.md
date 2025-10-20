@@ -1,2 +1,1 @@
-# SRS PDF
-[SRS CourseHub Student Course management system.pdf](https://github.com/user-attachments/files/23003820/SRS.CourseHub.Student.Course.management.system.pdf)
+[📄 View CourseHub SRS (PDF)](https://github.com/nurjhamid/CourseHub/wiki/Software-Requirements-Specification-%28SRS%29-for-CourseHub/_edit)
