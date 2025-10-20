@@ -1,8 +1,10 @@
-********* Documentation Tool: Sphinx********
-***** Introduction****
+# Documentation Tool: Sphinx
+
+## Introduction
 It converts plain text written in reStructuredText (.rst) or Markdown into HTML, PDF, or ePub files.
 Originally built for the Python language, Sphinx can automatically generate documentation directly from Python code, making it perfect for FastAPI backend documentation.
-***** Installation Process:****
+
+## Installation Process:
 
 Run the following commands in the folder you want to create a documentation project.
 1.Install Sphinx
@@ -14,14 +16,14 @@ sphinx-apidoc -o demo/docs/
 4. Build HTML site: 
 make html 
 
-***** source code documentation example:****
-*** source code:**
+## source code documentation example:
+### source code:
 
 
 ![image alt](https://github.com/fryfahim/my_first_repo/blob/974cc3bb4c4b34a3f72bb9efe6416f9c12e17046/addition.png)
 ![image alt](https://github.com/fryfahim/my_first_repo/blob/974cc3bb4c4b34a3f72bb9efe6416f9c12e17046/subtraction.png)
 
-*** Html Documentation:**
+### Html Documentation:
 
 
 ![image alt](https://github.com/fryfahim/my_first_repo/blob/974cc3bb4c4b34a3f72bb9efe6416f9c12e17046/demo_doc.png)
@@ -29,15 +31,15 @@ make html
 ![image alt](https://github.com/fryfahim/my_first_repo/blob/974cc3bb4c4b34a3f72bb9efe6416f9c12e17046/demo_sub.png)
 
 
-***** Advantages and Disadvantages:****
-* Advantages
+## Advantages and Disadvantages:
+### Advantages
  1. Automatically generates docs from Python/FastAPI code.
  1. Produces professional, well-structured HTML or PDF output.
  1. Highly customizable with many themes and extensions.
  1. Ideal for large or technical Python projects.
  1. Open-source and widely supported (used by Python, FastAPI, NumPy).
 
- * Disadvantages
+### Disadvantages
 1. Harder to learn for beginners (uses reStructuredText syntax).
 1. Setup and configuration can be time-consuming.
 1. Requires Python environment (not suitable for non-Python projects).
