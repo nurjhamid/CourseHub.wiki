@@ -1,1 +1,1 @@
-[📄 View CourseHub SRS (PDF)](https://github.com/nurjhamid/CourseHub/wiki/Software-Requirements-Specification-%28SRS%29-for-CourseHub/_edit)
+[View Software Requirements Specification (SRS)](https://github.com/nurjhamid/CourseHub/blob/main/Resources/SRS%20CourseHub%20Student%20Course%20management%20system.pdf)
