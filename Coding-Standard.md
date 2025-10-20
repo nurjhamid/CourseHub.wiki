@@ -308,3 +308,110 @@ const message = `Welcome, ${userName}!`;
 3. MDN Web Docs – JavaScript Guide https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide
 4. JavaScript Standard Style https://standardjs.com/
 5. ESLint – JavaScript Linting Rules https://eslint.org/docs/latest/rules/
+
+## Coding Standards: (HTML)
+## File Naming
+Use lowercase letters and hyphens (-) to separate words.
+Describe the file clearly.
+Example:
+```html
+index.html
+about-us.html
+contact.html
+```
+## Document Structure
+Always include the full HTML structure with <!DOCTYPE html> and lang.
+Example:
+```html
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>Home</title>
+  </head>
+  <body>
+    <h1>Welcome</h1>
+  </body>
+</html>
+```
+
+## Indentation and Spacing
+Use 2 spaces for indentation.
+Do not mix tabs and spaces.
+Example:
+```html
+<ul>
+  <li>Home</li>
+  <li>About</li>
+</ul>
+```
+## HTML Tag Rules
+Use lowercase for tag names.
+Always close tags.
+Use semantic tags like <header>, <main>, <footer>.
+Example:
+```html
+<header></header>
+<main></main>
+<footer></footer>
+```
+
+## Attribute Conventions
+Use lowercase for attribute names.
+Use double quotes for values.
+Example:
+```html
+<img src="logo.png" alt="Site logo">
+```
+
+## Class and ID Naming
+Use hyphens (-) between words.
+IDs must be unique.
+Example:
+```html
+<div id="main-content" class="page-box"></div>
+```
+## Comments
+Add comments to mark main sections.
+Example:
+```html
+<!-- NAVBAR START -->
+<nav></nav>
+<!-- NAVBAR END -->
+```
+## White Space
+Keep one blank line between big sections.
+Example:
+```html
+<header></header>
+
+<main></main>
+```
+
+## Images
+Always use descriptive alt text.
+Example:
+```html
+<img src="team.jpg" alt="Our team photo">
+```
+
+## Links and Accessibility
+Use meaningful text and title when needed.
+Example:
+```html
+<a href="about.html" title="Learn more about us">About Us</a>
+```
+
+## Inline Styles and Scripts
+Avoid inline CSS or JS. Link them externally.
+Example:
+```html
+<link rel="stylesheet" href="style.css">
+<script src="app.js"></script>
+```
+## References
+
+1. W3C HTML5 Guidelines – https://www.w3.org/TR/html52/
+2. Mozilla Developer Network (MDN) – HTML Guide – https://developer.mozilla.org/en-US/docs/Web/HTML
+3. Google HTML/CSS Style Guide – https://google.github.io/styleguide/htmlcssguide.html
+4. HTML Living Standard – https://html.spec.whatwg.org/multipage/
+5. HTML Best Practices – https://www.w3schools.com/html/html5_best_practices.asp
