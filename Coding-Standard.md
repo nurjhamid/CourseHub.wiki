@@ -415,3 +415,155 @@ Example:
 3. Google HTML/CSS Style Guide – https://google.github.io/styleguide/htmlcssguide.html
 4. HTML Living Standard – https://html.spec.whatwg.org/multipage/
 5. HTML Best Practices – https://www.w3schools.com/html/html5_best_practices.asp
+
+## Coding Standards: (CSS)
+## File Naming
+Use lowercase letters.
+Separate words with hyphens (-).
+File names should reflect the content clearly.
+Example:
+```css
+style.css
+main-layout.css
+buttons.css
+```
+
+## Structure and Organization
+Start with a reset or normalize section (optional).
+Group related styles together (e.g., typography, layout, components).
+Use comments to separate sections.
+Example:
+```css
+/* ===== Reset Styles ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ===== Typography ===== */
+body {
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+}
+
+/* ===== Layout ===== */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+```
+## Indentation and Spacing
+Use 2 spaces per indentation level.
+Add spaces around properties and values for readability.
+Include a blank line between sections or blocks.
+Example:
+```css
+.button {
+  background-color: blue;
+  color: white;
+  padding: 10px 20px;
+}
+```
+## Naming Conventions
+Use kebab-case (hyphens) for class names.
+IDs should be unique and used sparingly.
+Example:
+```css
+/* Correct */
+.nav-bar { }
+.main-content { }
+
+/* Avoid */
+.navBar { }
+.mainContent { }
+```
+## Selectors
+Prefer class selectors over IDs.
+Keep selectors simple and specific.
+Avoid deeply nested selectors.
+Example:
+```css
+/* Good */
+.card { }
+.card-title { }
+
+/* Bad */
+body div.main div.card { }
+```
+## Properties Ordering (Optional Best Practice)
+Common ordering:
+
+Positioning (position, top, left, etc.)
+
+Box model (width, height, padding, margin, border)
+
+Typography (font, text-align, line-height)
+
+Visual styles (background, color)
+
+Misc (z-index, overflow)
+
+Example:
+```css
+.card {
+  position: relative;
+  width: 300px;
+  padding: 20px;
+  margin: 10px auto;
+  font-size: 16px;
+  color: #333;
+  background-color: #f4f4f4;
+  z-index: 1;
+}
+``
+## Comments
+Use comments to explain sections or complex rules.
+Example:
+```css
+/* BUTTON STYLES */
+.button {
+  background-color: green;
+  color: white;
+}
+```
+## Units
+Use rem or em for font sizes and spacing for scalability.
+
+Use px only for very precise fixed measurements.
+
+Example:
+```css
+body {
+  font-size: 1rem;
+}
+
+h1 {
+  margin-bottom: 1.5rem;
+}
+```css
+## Colors
+
+Use hex codes or CSS variables.
+
+Define a color palette for consistency.
+
+Example:
+```css
+:root {
+  --primary-color: #3498db;
+  --secondary-color: #2ecc71;
+}
+
+.button {
+  background-color: var(--primary-color);
+  color: #fff;
+}
+```
+## References
+
+1. CSS Guidelines – https://cssguidelin.es/
+2. W3C CSS Standards – https://www.w3.org/Style/CSS/
+3. MDN CSS Guide – https://developer.mozilla.org/en-US/docs/Web/CSS
+4. Google CSS Style Guide – https://google.github.io/styleguide/htmlcssguide.html
+5. CSS Tricks – https://css-tricks.com/guides/
