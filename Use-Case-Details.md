@@ -1,173 +1,202 @@
 # Use Case Details
 
-## Title: Register Account
+## **Title: Register Account**
+
 **Actor:** Student (New User)  
 **Scenario:**
 
 1. User selects “Register Account.”  
 2. System displays registration form.  
-3. User fills required information and submits.  
-4. System validates and creates the user account.  
-5. Verification email/SMS may be sent, based on policy.  
+3. User enters personal information and submits.  
+4. System validates and saves new account.  
+5. User receives verification notification (if required).  
 
 **Exception:**
 
-1. Duplicate email/username → error message.  
-2. Weak password → prompt for stronger password.  
-3. Required fields missing → show validation errors.  
-4. System/database error → registration fails.  
+* Email/username already registered.  
+* Invalid/missing required fields.  
+* Weak password rejected.  
+* Database/system failure.  
 
-**Precondition:**
+**Preconditions:**
 
-1. User is not logged in.  
+* User not logged in.  
+* Database and email/notification services available.  
+* System supports new registrations.  
+* User has unique valid communication details (email/phone).  
 
-**Postcondition:**
+**Postconditions:**
 
-1. A new user account is created (pending verification if required).  
+* New user account created in system database.  
+* Account status may be “Unverified” until confirmed.  
+* Activity logged in the system audit trail.  
+* User may proceed to login page.  
 
 ---
 
-## Title: Login
+## **Title: Login**
+
 **Actor:** Student, Administration  
 **Scenario:**
 
-1. User navigates to Login page.  
-2. Inputs username/email and password.  
-3. System forwards credentials to Authenticate User.  
-4. On success → redirect based on role (student/admin dashboard).  
+1. User opens login page.  
+2. Enters credentials.  
+3. System validates through Authenticate User use case.  
+4. On success → redirect to dashboard based on role.  
 
 **Exception:**
 
-1. Invalid credentials → show error message.  
-2. Account locked/suspended/not verified → block and notify.  
+* Wrong credentials.  
+* Account suspended, banned, or unverified.  
+* System unavailable.  
 
-**Precondition:**
+**Preconditions:**
 
-1. User has a registered account.  
+* Valid account exists in system.  
+* Network & authentication module running.  
+* User not already logged in.  
 
-**Postcondition:**
+**Postconditions:**
 
-1. User session is established.  
+* Successful authentication session started.  
+* Dashboard access granted with proper role permissions.  
+* Login activity stored in system logs.  
 
 ---
 
-## Title: Authenticate User
+## **Title: Authenticate User**
+
 **Actor:** System  
 **Scenario:**
 
-1. System validates login credentials.  
-2. Confirms role, status, and permissions.  
-3. Returns authentication success/failure to Login use case.  
+1. System checks submitted credentials.  
+2. Verifies password hashing and account state.  
+3. Returns authorization result to Login use case.  
 
 **Exception:**
 
-1. Invalid credentials.  
-2. Authentication service down.  
-3. Account access restricted.  
+* Invalid credentials.  
+* Account disabled.  
+* Authentication server failure.  
 
-**Precondition:**
+**Preconditions:**
 
-1. Login attempt provided credentials.  
+* Authentication database accessible.  
+* Credentials submitted from login action.  
 
-**Postcondition:**
+**Postconditions:**
 
-1. Authentication result returned (session start if success).  
+* If valid → access token/session generated.  
+* If invalid → authentication attempt logged for security.  
+* Role-based access permissions identified.  
 
 ---
 
-## Title: Student Dashboard
+## **Title: Student Dashboard**
+
 **Actor:** Student  
 **Scenario:**
 
-1. After authentication, student is redirected to Dashboard.  
-2. System displays overview: enrolled courses, grades status, etc.  
-3. Student may access View Grades, Enroll, View Course Details etc.  
+1. Student logs in → dashboard loads.  
+2. System shows enrolled courses, announcements, and grade alerts.  
+3. Student may navigate to grades, enrollment, or course details.  
 
 **Exception:**
 
-1. Data retrieval failure → partial dashboard.  
+* Data fetch errors → partial dashboard shown.  
 
-**Precondition:**
+**Preconditions:**
 
-1. Student authenticated.  
+* Student authenticated and authorized.  
+* Student account is active.  
 
-**Postcondition:**
+**Postconditions:**
 
-1. Student can navigate to student functions.  
+* Student has access to learning-related features.  
+* Student navigation is tracked for usability analytics.  
 
 ---
 
-## Title: Administration Dashboard
+## **Title: Administration Dashboard**
+
 **Actor:** Administration  
 **Scenario:**
 
-1. Admin login success → Dashboard loads.  
-2. System shows options: Manage Course, View Enrolled Students, Grade Management.  
-3. Admin selects desired action.  
+1. Admin logs in → dashboard loads.  
+2. System displays course management and grading options.  
+3. Admin selects required operation.  
 
 **Exception:**
 
-1. Authorization failure → deny access.  
-2. System data load error → dashboard partially loaded.  
+* Data/server error → dashboard partially available.  
 
-**Precondition:**
+**Preconditions:**
 
-1. Admin authenticated.  
+* Admin authenticated with higher privileges.  
+* Admin account active.  
 
-**Postcondition:**
+**Postconditions:**
 
-1. Admin can perform operations based on privileges.  
+* Admin can perform academic control operations.  
+* Changes/errors logged for auditing.  
 
 ---
 
-## Title: Enroll in Courses
+## **Title: Enroll in Courses**
+
 **Actor:** Student  
 **Scenario:**
 
-1. Student selects a desired course.  
-2. System checks prerequisites, availability, enrollment period.  
-3. If eligible → enroll and confirm.  
+1. Student chooses course to enroll in.  
+2. System checks eligibility, capacity, enrollment period.  
+3. Enrollment confirmed.  
 
 **Exception:**
 
-1. Course full / not eligible → show reason.  
-2. Enrollment period closed → enrollment denied.  
-3. DB error.  
+* Course full / prerequisites missing.  
+* Enrollment period closed.  
+* Database save error.  
 
-**Precondition:**
+**Preconditions:**
 
-1. Student authenticated and eligible.  
+* Student authenticated and not already enrolled in that course.  
+* Course available and open for enrollment.  
 
-**Postcondition:**
+**Postconditions:**
 
-1. Student is enrolled (or waitlisted).  
+* Enrollment record added.  
+* Updated student and course enrollment count.  
+* Notification may be sent to relevant parties.  
 
 ---
 
-## Title: View Enrolled Student
+## **Title: View Enrolled Student**
+
 **Actor:** Administration  
 **Scenario:**
 
-1. Admin opens a course management section.  
-2. System displays student list with enrollment status.  
-3. Admin may select actions like assigning/updating grades.  
+1. Admin selects course → “View Enrolled Students.”  
+2. System listed with student details.  
 
 **Exception:**
 
-1. No enrollment found → show message.  
-2. DB retrieval error.  
+* No enrolled students.  
+* Unauthorized course access.  
 
-**Precondition:**
+**Preconditions:**
 
-1. Admin authenticated and authorized.  
+* Admin logged in with permission to view student data.  
+* Course exists with enrollment records.  
 
-**Postcondition:**
+**Postconditions:**
 
-1. Admin sees enrolled students for selected course.  
+* Admin can manage enrollment or grades.  
+* System logs admin viewing access for security.  
 
 ---
 
-## Title: View Grades
+## **Title: View Grades**
+
 **Actor:** Student  
 **Scenario:**
 
@@ -176,180 +205,200 @@
 
 **Exception:**
 
-1. Grades not yet released → show “Pending.”  
-2. Unauthorized request → deny access.  
+* Grades not released yet.  
+* Database error.  
 
-**Precondition:**
+**Preconditions:**
 
-1. Student authenticated and enrolled in courses.  
+* Student logged in.  
+* Student must be enrolled in at least one course.  
 
-**Postcondition:**
+**Postconditions:**
 
-1. Grade information shown to student.  
+* Updated grade status visible to student.  
+* View event stored for academic logs.  
 
 ---
 
-## Title: View Course Details
-**Actor:** Student, Administration  
+## **Title: View Course Details**
+
+**Actor:** Student / Administration  
 **Scenario:**
 
-1. User selects a course.  
-2. System displays course information and actions (Enroll/Edit/Manage).  
+1. User selects any course.  
+2. System shows details: title, instructor, description, schedule.  
 
 **Exception:**
 
-1. Course archived or restricted → permission denied.  
-2. Data missing → incomplete view.  
+* Course restricted or archived.  
+* Data load failure.  
 
-**Precondition:**
+**Preconditions:**
 
-1. Course exists in catalog.  
+* Course exists in catalog.  
+* User authenticated (if required for restricted info).  
 
-**Postcondition:**
+**Postconditions:**
 
-1. User can explore course or perform eligible operations.  
+* User informed about course offering.  
+* Further actions possible (enroll / edit / manage).  
 
 ---
 
-## Title: Add Course
+## **Title: Add Course**
+
 **Actor:** Administration  
 **Scenario:**
 
 1. Admin selects “Add Course.”  
-2. Inputs course info.  
-3. System validates and saves course.  
+2. Inputs course data and saves.  
+3. System validates and adds to catalog.  
 
 **Exception:**
 
-1. Duplicate course code.  
-2. Missing data.  
-3. System write failure.  
+* Duplicate course code.  
+* Missing required data.  
+* Write failure to DB.  
 
-**Precondition:**
+**Preconditions:**
 
-1. Admin authenticated with create rights.  
+* Admin authorized to create courses.  
+* Valid course data submitted.  
 
-**Postcondition:**
+**Postconditions:**
 
-1. New course available in catalog.  
+* New course listed in system.  
+* Audit entry recorded.  
 
 ---
 
-## Title: Edit Course
+## Title: **Edit Course**
+
 **Actor:** Administration  
 **Scenario:**
 
-1. Admin selects an existing course → Edit option.  
-2. System shows editable fields.  
-3. Admin modifies and saves → update stored.  
+1. Admin selects existing course → edits data.  
+2. System validates changes and updates.  
 
 **Exception:**
 
-1. Validation errors.  
-2. Conflicting updates by other admins.  
+* Invalid updates (credits, code conflicts).  
+* Editing blocked if course active with students (policy-based).  
 
-**Precondition:**
+**Preconditions:**
 
-1. Admin authenticated and authorized.  
+* Course exists.  
+* Admin has edit permission.  
 
-**Postcondition:**
+**Postconditions:**
 
-1. Course details updated.  
+* Updated course info stored.  
+* System keeps modification audit history.  
 
 ---
 
-## Title: Delete Course
+## **Title: Delete Course**
+
 **Actor:** Administration  
 **Scenario:**
 
-1. Admin selects “Delete Course.”  
-2. System checks enrollment status → ask confirmation.  
-3. Course removed or archived.  
+1. Admin selects course → delete option.  
+2. System confirms removal.  
+3. Course archived/deleted based on policy.  
 
 **Exception:**
 
-1. Students currently enrolled → block or require override.  
-2. Database error → deletion fails.  
+* Students currently enrolled → deletion blocked or extra approval needed.  
+* Database failure.  
 
-**Precondition:**
+**Preconditions:**
 
-1. Admin authorized.  
-2. Course must exist.  
+* Admin authorized for deletion.  
+* Course exists and safe to remove per policy.  
 
-**Postcondition:**
+**Postconditions:**
 
-1. Course deleted/archived or unchanged if failed.  
+* Course removed from catalog.  
+* Course state changed to “Archived/Deleted.”  
+* System logs deletion.  
 
 ---
 
-## Title: Assign Grades
+## **Title: Assign Grades**
+
 **Actor:** Administration  
 **Scenario:**
 
 1. Admin opens enrolled student list.  
-2. Inputs grade for selected student(s).  
-3. System validates and saves grade.  
+2. Selects student → enters grade.  
+3. System validates and saves.  
 
 **Exception:**
 
-1. Invalid grading scale.  
-2. Locked grade period → denied.  
+* Invalid grading format.  
+* Grade period closed/locked.  
 
-**Precondition:**
+**Preconditions:**
 
-1. Students enrolled.  
-2. Admin authorized for grading.  
+* Admin instructor assigned to that course.  
+* Student enrolled in that course.  
 
-**Postcondition:**
+**Postconditions:**
 
-1. Grades stored into grade records.  
+* Grade stored in student’s records.  
+* Notification sent to student (optional).  
+* Action logged.  
 
 ---
 
-## Title: Update Grades
+## **Title: Update Grades**
+
 **Actor:** Administration  
 **Scenario:**
 
-1. Admin selects previously assigned grade.  
-2. Modifies and submits updated grade.  
-3. System saves changes with audit tracking.  
+1. Admin selects existing grade.  
+2. Makes changes and confirms update.  
+3. System validates and saves new grade.  
 
 **Exception:**
 
-1. Grade locked after publishing deadline.  
-2. Unauthorized access.  
+* Grade update period expired.  
+* Not enough permission.  
 
-**Precondition:**
+**Preconditions:**
 
-1. Grades already assigned.  
-2. Admin authenticated.  
+* Grade previously assigned.  
+* Admin authenticated with grade modification rights.  
 
-**Postcondition:**
+**Postconditions:**
 
-1. Updated grade recorded with history.  
+* Updated grade overwritten with new record.  
+* Old grade stored in audit history.  
 
 ---
 
-## Title: Manage Course
+## **Title: Manage Course**
+
 **Actor:** Administration  
 **Scenario:**
 
 1. Admin selects “Manage Course.”  
-2. System displays list of courses with actions:  
-   * Add Course (include)  
-   * Edit Course (extend)  
-   * Delete Course (extend)  
-3. Admin selects and performs action.  
+2. System provides options: Add, Edit, Delete Course.  
+3. Admin performs desired action.  
 
 **Exception:**
 
-1. No permission for desired action.  
-2. Course data fails to load.  
+* Unauthorized action attempted.  
+* Data load failure.  
 
-**Precondition:**
+**Preconditions:**
 
-1. Admin authenticated.  
+* Admin authenticated with course management rights.  
+* Courses exist in catalog.  
 
-**Postcondition:**
+**Postconditions:**
 
-1. Course list updated based on the selected operation.  
+* Courses modified based on chosen operation.  
+* Full update logged for system integrity.  
+
+ 
